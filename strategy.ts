@@ -8,7 +8,7 @@
 //     down, so indiscriminate sniping loses to the 1.25%-per-side curve fee.
 //     All three kit pilot baselines lose on the dev window.
 //   * The only durable edge is momentum continuation on the extreme tail:
-//     coins that have already run +80% over their create price within their
+//     coins that have already run +90% over their create price within their
 //     first 3 slots keep running often enough, and far enough, that a tight
 //     exit discipline turns them profitable: a couple of rockets pay for the
 //     rest. Wider stops, longer holds and pyramiding into rockets all destroy
@@ -322,7 +322,7 @@ export function createStrategy(p: Params = DEFAULT_PARAMS): Bot {
       // (elapsed block time, so a 6h final window still gets probes) and the
       // bot's coin count lags the target. Probes buy at market (wide
       // slippage) so they fill reliably; they exist only to keep the run
-      // above the 20-coin guardrail. At most 20 in total, never twice on the
+      // above the 20-coin guardrail. At most 40 in total, never twice on the
       // same coin or on a coin the main strategy traded.
       if (probes.size < p.maxProbes && slotsLeft > 0 && mainLeft > 0 && firstTime !== null && lastTime !== null) {
         const elapsed = lastTime - firstTime;
